@@ -39,17 +39,17 @@ export default function Footer() {
                 <span className="block text-lg font-extrabold tracking-tight text-white">
                   Sibsagar University
                 </span>
-                <span className="block font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-400">
+                {/* <span className="block font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-400">
                   RDC &amp; IIC
-                </span>
+                </span> */}
               </span>
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+            {/* <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               Research Development Cell &amp; Institution&apos;s Innovation
               Council, connecting research, innovation, entrepreneurship and
               incubation with regional needs.
-            </p>
+            </p> */}
 
             <div className="mt-6 flex items-center gap-2">
               <div className="h-1 w-12 rounded-full bg-amber-400" />
@@ -79,7 +79,7 @@ export default function Footer() {
           </div>
 
           {/* Note */}
-          <div className="md:col-span-2 lg:col-span-1">
+          {/* <div className="md:col-span-2 lg:col-span-1">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-amber-400">
               Note
             </p>
@@ -91,7 +91,7 @@ export default function Footer() {
                 statuses before public release.
               </p>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 
