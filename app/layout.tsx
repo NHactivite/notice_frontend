@@ -1,18 +1,11 @@
 
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { cn } from "@/lib/utils";
 import { ClerkProvider } from "@clerk/nextjs";
 import ChatWidget from "@/components/chat/chatWidget";
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
 
 export const metadata: Metadata = {
   title: "campusIQ | Sibsagar University",
@@ -27,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider>
-      <html lang="en" className={cn("font-sans", geist.variable)}>
+      <html lang="en" className="font-sans">
         <body className="font-sans antialiased bg-background text-foreground">
           <Providers>
             {/* <IntroGate
