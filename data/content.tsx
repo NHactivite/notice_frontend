@@ -4,12 +4,12 @@ import { Compass, Globe2, Rocket } from "lucide-react";
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Assistant", href: "/chat" },
-  { label: "Facilities", href: "/facilities" },
   { label: "Notices", href: "/notices" },
-  { label: "Events", href: "/dashboard" },
-  { label: "Vision & Mission", href: "/#vision" },
-  { label: "Incubation Pathway", href: "/#incubation" },
-  { label: "Linkages", href: "/#linkages" },
+  // { label: "Facilities", href: "/facilities" },
+  // { label: "Events", href: "/dashboard" },
+  // { label: "Vision & Mission", href: "/#vision" },
+  // { label: "Incubation Pathway", href: "/#incubation" },
+  // { label: "Linkages", href: "/#linkages" },
 ];
 
 export const pathway = [

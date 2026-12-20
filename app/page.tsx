@@ -1,123 +1,77 @@
 import Link from "next/link";
+import { ArrowRight, Bell, FileText, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { getNotices } from "@/lib/api";
 
-import Section from "@/components/sections/Section";
-import PathwayStepper from "@/components/sections/PathwayStepper";
-import HeroMosaic from "@/components/sections/HeroMosaic";
-import MandateSection from "@/components/sections/MandateSection";
-import GlanceSlider from "@/components/sections/GlanceSlider";
-import RdcOfferings from "@/components/sections/RdcOfferings";
-import LinkagesSection from "@/components/sections/LinkagesSection";
-
-import { getLinkages, getEvents, getGlance, getFeatures } from "@/lib/api";
-import { getIcon } from "@/lib/icons";
+const dateLabel = (value?: string) => {
+  if (!value) return "Recently added";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "Recently added"
+    : new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(date);
+};
 
 export default async function Home() {
-  const [linkages, eventsResult, glance, rdcFeatures, iicFeatures] = await Promise.all([
-    getLinkages().catch(() => []),
-
-    // first 24 events, for the homepage photos
-    getEvents("All", 1, 5).catch(() => ({
-      data: [],
-      pagination: { page: 1, limit: 5, total: 0, pages: 0 },
-    })),
-
-    getGlance().catch(() => []),
-
-    getFeatures("rdc").catch(() => []), // RDC cards from the database
-    getFeatures("iic").catch(() => []), // IIC cards from the database
-  ]);
-
-  const events = eventsResult.data;
-
-  // Photos from event data: cover first, then the other photos. Deduped, max 24.
-  const heroImages = [
-    ...new Set(
-      events
-        .flatMap((e) => [e.coverImage, ...e.images.map((m) => m.url)])
-        .filter((u): u is string => Boolean(u)),
-    ),
-  ].slice(0, 24);
-
-  // database card -> the shape RdcOfferings expects
-  const toItems = (list: typeof rdcFeatures) =>
-    list.map((f) => ({
-      icon: getIcon(f.icon),
-      title: f.title,
-      text: f.text,
-      tags: f.tags,
-    }));
-
-  const rdcItems = toItems(rdcFeatures);
-  const iicItems = toItems(iicFeatures);
+  const notices = await getNotices({ page: 1, limit: 3 }).catch(() => ({
+    data: [],
+    pagination: { page: 1, limit: 3, total: 0, pages: 0 },
+  }));
 
   return (
-    <>
-      {/* HERO */}
-      <section className="overflow-hidden bg-linear-to-br from-white via-[#f4f7f9] to-[#e3eef4]">
-        <div className="mx-auto grid w-full items-center gap-10 px-2 py-5 lg:grid-cols-2 lg:py-3">
-          <div>
-           <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-primary lg:text-7xl">
-              Research. Innovate. <span className="text-gold">Incubate.</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-md sm:text-lg text-foreground/80">
-              Sibsagar University is building a structured ecosystem connecting research, experiential learning,
-              innovation, entrepreneurship, IPR, incubation and regional needs.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/#glance"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
-              >
-                Milestones
-              </Link>
-              <Link
-                href="/#incubation"
-                className="inline-flex h-12 items-center justify-center rounded-full border-2 border-primary px-8 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
-              >
-                See the pathway
-              </Link>
+    <main className="min-h-[calc(100vh-5rem)] bg-[#f5f7fa] px-4 py-5 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1100px]">
+        <section className="flex min-w-0 flex-col rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#eaf1f7] text-[#183b56]"><Bell className="h-5 w-5" /></span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#597084]">Sibsagar University</p>
+              <p className="text-sm text-slate-500">CampusIQ Notice Desk</p>
             </div>
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Notice portal</span>
           </div>
 
-          <HeroMosaic images={heroImages} />
-        </div>
+          <div className="mt-8 ">
+            <p className="text-sm font-semibold text-[#bb8a24]">NOTICE MANAGEMENT, MADE SIMPLE</p>
+            <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-tight text-[#132d42] sm:text-5xl">University notices, <span className="text-[#bc8b2b]">all in one place.</span></h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">Find official announcements, circulars, examination updates and university information. Search in English or Assamese, or ask CampusIQ to find the details for you.</p>
+          </div>
+{/* 
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <Link href="/notices" className="group flex items-center gap-3 rounded-2xl border border-slate-200 p-4 transition hover:border-[#bc8b2b]/50 hover:bg-amber-50/40">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#edf3f8] text-[#183b56]"><Search className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1"><span className="block font-semibold text-[#17344b]">Browse notices</span><span className="mt-0.5 block text-xs text-slate-500">Search and filter announcements</span></span>
+              <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#bc8b2b]" />
+            </Link>
+            <Link href="/admin/notices" className="group flex items-center gap-3 rounded-2xl border border-slate-200 p-4 transition hover:border-[#bc8b2b]/50 hover:bg-amber-50/40">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#edf3f8] text-[#183b56]"><FileText className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1"><span className="block font-semibold text-[#17344b]">Manage notices</span><span className="mt-0.5 block text-xs text-slate-500">Publish and update university notices</span></span>
+              <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#bc8b2b]" />
+            </Link>
+          </div> */}
 
-        <MandateSection />
-      </section>
+          <div className="mt-7 flex items-center justify-between gap-3">
+            <div><h2 className="font-semibold text-[#17344b]">Recent notices</h2><p className="mt-0.5 text-xs text-slate-500">The latest published university updates</p></div>
+            <Link href="/notices" className="shrink-0 text-sm font-semibold text-[#9a711d] hover:text-[#17344b]">View all <span aria-hidden="true">→</span></Link>
+          </div>
 
-      {/* FROM RESEARCH TO IMPACT */}
-      <Section id="incubation">
-        <h2 className="mb-2 flex flex-wrap items-center gap-x-3 text-3xl font-bold tracking-tight lg:text-4xl">
-          <span className="text-5xl text-[#0d1c2f]">From research</span>
-          <span className="bg-linear-to-r from-amber-600 via-amber-500 to-amber-600 bg-clip-text font-serif text-4xl font-normal italic text-transparent">
-            to impact
-          </span>
-        </h2>
-        <PathwayStepper />
-      </Section>
+          <div className="mt-3 divide-y divide-slate-100 rounded-2xl border border-slate-200 px-4">
+            {notices.data.length ? notices.data.map((notice) => (
+              <Link href="/notices" key={notice._id} className="group flex items-start gap-3 py-3.5">
+                <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500"><FileText className="h-4 w-4" /></span>
+                <span className="min-w-0 flex-1"><span className="line-clamp-1 block text-sm font-medium text-slate-800 group-hover:text-[#9a711d]">{notice.title}</span><span className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-slate-500"><span className="capitalize">{notice.category}</span><span>·</span><span>{dateLabel(notice.noticeDate || notice.createdAt)}</span></span></span>
+                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#bc8b2b]" />
+              </Link>
+            )) : (
+              <p className="py-5 text-sm text-slate-500">No published notices to show right now. Browse the notice board for updates.</p>
+            )}
+          </div>
 
-      {/* GLANCE */}
-      <GlanceSlider cards={glance} />
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" />Official university information</span>
+            <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5 text-[#bc8b2b]" />Bilingual AI search</span>
+          </div>
+        </section>
 
-      {/* RDC OFFERINGS (from the database) */}
-      {rdcItems.length > 0 && <RdcOfferings id="rdc-offerings" items={rdcItems} />}
-
-      {/* LINKAGES */}
-      <LinkagesSection linkages={linkages} />
-
-      {/* IIC OFFERINGS (from the database) */}
-      {iicItems.length > 0 && (
-        <RdcOfferings
-          id="iic-offerings"
-          items={iicItems}
-          title="Innovation &"
-          accent="entrepreneurship"
-          subtitle="What the Institution's Innovation Council offers."
-          pillLabel="Innovation Support Pillars"
-        />
-      )}
-    </>
+      </div>
+    </main>
   );
 }

@@ -7,6 +7,7 @@ import { io, type Socket } from "socket.io-client";
 
 import {
   Bot,
+  ArrowUpRight,
   Check,
   Copy,
   FileText,
@@ -16,6 +17,7 @@ import {
   MessageSquare,
   Plus,
   Send,
+  Sparkles,
   Square,
   Trash2,
   Volume2,
@@ -34,7 +36,7 @@ import {
 
 const T = {
   en: {
-    title: "RDC & IIC Assistant",
+    title: "CampusIQ",
     subtitle:
       "Ask about research, innovation, incubation, entrepreneurship, IPR and institutional notices.",
     online: "Online",
@@ -71,7 +73,7 @@ const T = {
   },
 
   as: {
-    title: "RDC & IIC সহায়ক",
+    title: "CampusIQ",
     subtitle:
       "গৱেষণা, উদ্ভাৱন, ইনকিউবেচন, উদ্যোগশীলতা, বৌদ্ধিক সম্পত্তিৰ অধিকাৰ আৰু জাননীৰ বিষয়ে সোধক।",
     online: "অনলাইন",
@@ -110,19 +112,19 @@ const T = {
 
 const EXAMPLES = {
   en: [
-    "What research facilities are available at Sibsagar University?",
-    "How can I participate in IIC innovation activities?",
-    "What incubation support is available for startups?",
-    "How can researchers apply for research funding?",
-    "What are the procedures for intellectual property rights (IPR)?",
+    "What are the latest university notices?",
+    "When is the examination scheduled according to the notice?",
+    "What is the deadline mentioned in this notice?",
+    "Where can I find admission-related notices?",
+    "Are there any notices about scholarships or financial aid?",
   ],
 
   as: [
-    "শিৱসাগৰ বিশ্ববিদ্যালয়ত কি কি গৱেষণাৰ সুবিধা উপলব্ধ?",
-    "IIC-ৰ উদ্ভাৱনীমূলক কাৰ্যসূচীত কেনেকৈ অংশগ্ৰহণ কৰিব পাৰোঁ?",
-    "নতুন ষ্টাৰ্টআপৰ বাবে কি কি ইনকিউবেচন সুবিধা আছে?",
-    "গৱেষণাৰ বাবে পুঁজি কেনেকৈ লাভ কৰিব পাৰি?",
-    "বৌদ্ধিক সম্পত্তিৰ অধিকাৰ (IPR) সম্পৰ্কীয় নিয়মসমূহ কি?",
+    "\u{9ac}\u{9bf}\u{9b6}\u{9cd}\u{9ac}\u{9ac}\u{9bf}\u{9a6}\u{9cd}\u{9af}\u{9be}\u{9b2}\u{9af}\u{9bc}\u{9f0} \u{9b6}\u{9c7}\u{9b9}\u{9a4}\u{9c0}\u{9af}\u{9bc}\u{9be} \u{99c}\u{9be}\u{9a8}\u{9a8}\u{9c0}\u{9b8}\u{9ae}\u{9c2}\u{9b9} \u{995}\u{9bf} \u{995}\u{9bf}?",
+    "\u{9aa}\u{9f0}\u{9c0}\u{995}\u{9cd}\u{9b7}\u{9be}\u{9f0} \u{99c}\u{9be}\u{9a8}\u{9a8}\u{9c0} \u{995}\u{9c7}\u{9a4}\u{9bf}\u{9af}\u{9bc}\u{9be} \u{985}\u{9a8}\u{9c1}\u{9b7}\u{9cd}\u{9a0}\u{9bf}\u{9a4} \u{9b9}\u{2019}\u{9ac}?",
+    "\u{98f}\u{987} \u{99c}\u{9be}\u{9a8}\u{9a8}\u{9c0}\u{996}\u{9a8}\u{9a4} \u{989}\u{9b2}\u{9cd}\u{9b2}\u{9c7}\u{996} \u{995}\u{9f0}\u{9be} \u{9b6}\u{9c7}\u{9b7} \u{9a4}\u{9be}\u{9f0}\u{9bf}\u{996} \u{995}\u{9bf}?",
+    "\u{9a8}\u{9be}\u{9ae}\u{9ad}\u{9f0}\u{9cd}\u{9a4}\u{9bf} \u{9b8}\u{9ae}\u{9cd}\u{9aa}\u{9f0}\u{9cd}\u{995}\u{9c0}\u{9af}\u{9bc} \u{99c}\u{9be}\u{9a8}\u{9a8}\u{9c0}\u{9b8}\u{9ae}\u{9c2}\u{9b9} \u{995}\u{2019}\u{9a4} \u{9aa}\u{9be}\u{9ae}?",
+    "\u{9ac}\u{9c3}\u{9a4}\u{9cd}\u{9a4}\u{9bf} \u{9ac}\u{9be} \u{986}\u{9f0}\u{9cd}\u{9a5}\u{9bf}\u{995} \u{9b8}\u{9be}\u{9b9}\u{9be}\u{9af}\u{9cd}\u{9af}\u{9f0} \u{9ac}\u{9bf}\u{9b7}\u{9af}\u{9bc}\u{9c7} \u{995}\u{9cb}\u{9a8}\u{9cb} \u{99c}\u{9be}\u{9a8}\u{9a8}\u{9c0} \u{986}\u{99b}\u{9c7} \u{9a8}\u{9c7}\u{995}\u{9bf}?",
   ],
 } as const;
 
@@ -532,10 +534,19 @@ export default function ChatClient() {
   // the chat list, shared by the desktop sidebar and the mobile drawer
   const sidebar = (
     <>
-      <div className="p-3">
+      <div className="border-b border-slate-200/80 p-4">
+        <div className="mb-4 flex items-center gap-3 px-1">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-linear-to-br from-[#0b1e36] to-[#1d6387] text-white shadow-sm">
+            <GraduationCap className="h-5 w-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-bold tracking-tight text-[#132d42]">CampusIQ</span>
+            <span className="block text-[11px] text-slate-500">University assistant</span>
+          </span>
+        </div>
         <button
           onClick={newChat}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/90"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#132d42] px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1d4967]"
         >
           <Plus className="h-4 w-4" />
           {t.newChat}
@@ -606,10 +617,10 @@ export default function ChatClient() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-2 py-3 sm:px-4 sm:py-4">
-      <div className="relative flex h-[calc(100dvh-8rem)] min-h-130 overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-xl shadow-slate-300/30">
+    <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <div className="relative flex h-[calc(100dvh-8rem)] min-h-[34rem] overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_24px_80px_-36px_rgba(15,39,59,.28)]">
         {/* desktop sidebar */}
-        <aside className="hidden w-72 shrink-0 flex-col border-r border-primary/10 bg-[#fafbfc] md:flex">
+        <aside className="hidden w-72 shrink-0 flex-col border-r border-slate-200/80 bg-[#f8fafc] md:flex">
           {sidebar}
         </aside>
 
@@ -620,7 +631,7 @@ export default function ChatClient() {
               className="absolute inset-0 bg-black/40"
               onClick={() => setDrawer(false)}
             />
-            <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col bg-[#fafbfc] shadow-2xl">
+            <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col bg-[#f8fafc] shadow-2xl">
               <button
                 onClick={() => setDrawer(false)}
                 aria-label={t.close}
@@ -636,7 +647,7 @@ export default function ChatClient() {
         {/* conversation */}
         <section className="flex min-w-0 flex-1 flex-col">
           {/* header */}
-          <header className="flex items-center gap-3 border-b border-primary/10 bg-white px-3 py-3 sm:px-4">
+          <header className="flex items-center gap-3 border-b border-slate-200/80 bg-white px-3 py-3.5 sm:px-5">
             <button
               onClick={() => setDrawer(true)}
               aria-label={t.history}
@@ -645,8 +656,8 @@ export default function ChatClient() {
               <Menu className="h-5 w-5" />
             </button>
 
-            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#0b1e36] via-[#0d2b40] to-[#1d6387] text-white shadow-sm">
-              <GraduationCap className="h-5 w-5" />
+            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[#0b1e36] via-[#0d2b40] to-[#1d6387] text-white shadow-sm">
+              <Bot className="h-5 w-5" />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white ${
                   connected ? "bg-emerald-500" : "animate-pulse bg-amber-400"
@@ -684,34 +695,36 @@ export default function ChatClient() {
           {/* messages */}
           <div
             ref={listRef}
-            className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden bg-linear-to-b from-[#f1f5f9] to-[#e8eef4] px-3 py-5 sm:px-6"
+            className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_#ffffff_0%,_#f5f8fb_58%,_#edf2f7_100%)] px-3 py-5 sm:px-6"
           >
             <div className="mx-auto max-w-3xl space-y-4">
               {messages.length === 0 && (
-                <div className="flex flex-col items-center pt-6 text-center sm:pt-12">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-linear-to-br from-[#0b1e36] via-[#0d2b40] to-[#1d6387] text-white shadow-lg">
-                    <GraduationCap className="h-8 w-8" />
+                <div className="flex flex-col items-center pt-6 text-center sm:pt-10">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-linear-to-br from-[#0b1e36] via-[#0d2b40] to-[#1d6387] text-white shadow-lg shadow-slate-900/15">
+                    <Sparkles className="h-7 w-7" />
                   </span>
-                  <h2 className="mt-4 text-xl font-bold text-primary sm:text-2xl">
+                  <p className="mt-5 text-[11px] font-bold uppercase tracking-[.2em] text-[#b28429]">Bilingual notice assistant</p>
+                  <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#132d42] sm:text-3xl">
                     {t.welcome}
                   </h2>
-                  <p className="mt-1.5 max-w-md text-sm text-foreground/60">
+                  <p className="mt-2 max-w-md text-sm leading-6 text-foreground/60">
                     {t.welcomeSub}
                   </p>
 
-                  <p className="mt-8 text-xs font-semibold uppercase tracking-wider text-foreground/45">
+                  <p className="mt-7 text-xs font-semibold uppercase tracking-[.16em] text-foreground/45">
                     {t.tryAsking}
                   </p>
-                  <div className="mt-3 grid w-full max-w-xl gap-2">
+                  <div className="mt-3 grid w-full max-w-2xl gap-2 sm:grid-cols-2">
                     {examples.map((q) => (
                       <button
                         key={q}
                         onClick={() => send(q)}
                         disabled={!connected}
-                        className="flex items-center gap-3 rounded-2xl border border-primary/10 bg-white px-4 py-3 text-left text-sm text-primary shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-md disabled:opacity-50 disabled:hover:translate-y-0"
+                        className="group flex min-h-16 items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/90 px-4 py-3 text-left text-sm text-[#17344b] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#d4ad5c] hover:shadow-md disabled:opacity-50 disabled:hover:translate-y-0"
                       >
-                        <MessageSquare className="h-4 w-4 shrink-0 text-gold" />
-                        <span>{q}</span>
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-amber-50 text-[#b28429]"><MessageSquare className="h-4 w-4" /></span>
+                        <span className="min-w-0 flex-1 leading-5">{q}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-[#b28429]" />
                       </button>
                     ))}
                   </div>
@@ -861,8 +874,8 @@ export default function ChatClient() {
           )}
 
           {/* composer */}
-          <div className="border-t border-primary/10 bg-white px-3 pb-3 pt-3 sm:px-5">
-            <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-3xl border border-primary/15 bg-slate-50 py-1.5 pl-4 pr-1.5 transition focus-within:border-gold focus-within:bg-white focus-within:ring-2 focus-within:ring-gold/20">
+          <div className="border-t border-slate-200/80 bg-white px-3 pb-3 pt-3 sm:px-5">
+            <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-3xl border border-slate-200 bg-[#f8fafc] py-1.5 pl-4 pr-1.5 transition focus-within:border-[#c69a36] focus-within:bg-white focus-within:ring-4 focus-within:ring-amber-100">
               <textarea
                 ref={inputRef}
                 rows={1}

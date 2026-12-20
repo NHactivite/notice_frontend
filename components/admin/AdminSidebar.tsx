@@ -12,17 +12,17 @@ import { useState } from "react";
 import logo from "@/logo.jpg";
 
 const nav = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/events", label: "Events", icon: CalendarDays },
+  // { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/notices", label: "Notices & Docs", icon: FileText },
-  { href: "/admin/facilities", label: "Facilities", icon: Building2 },
-  { href: "/admin/linkages", label: "Linkages", icon: Link2 },
-  { href: "/admin/features", label: "Features", icon: Sparkles },
-  { href: "/admin/glance", label: "At a Glance", icon: BarChart3 },
+  // { href: "/admin/events", label: "Events", icon: CalendarDays },
+  // { href: "/admin/facilities", label: "Facilities", icon: Building2 },
+  // { href: "/admin/linkages", label: "Linkages", icon: Link2 },
+  // { href: "/admin/features", label: "Features", icon: Sparkles },
+  // { href: "/admin/glance", label: "At a Glance", icon: BarChart3 },
   { href: "/admin/index", label: "Chatbot Index", icon: DatabaseZap },
   { href: "/admin/chats", label: "Chat History", icon: MessagesSquare },
-  { href: "/admin/attendance", label: "Attendance", icon: QrCode },
-  { href: "/admin/logos", label: "Logos", icon: ImageIcon },
+  // { href: "/admin/attendance", label: "Attendance", icon: QrCode },
+  // { href: "/admin/logos", label: "Logos", icon: ImageIcon },
 ];
 
 export default function AdminSidebar() {
@@ -65,7 +65,7 @@ export default function AdminSidebar() {
             style={{ width: 38, height: "auto" }}
           />
           <div>
-            <p className="text-sm font-bold text-white leading-tight">RDC & IIC</p>
+            <p className="text-sm font-bold text-white leading-tight">CampusIQ</p>
             <p className="text-[10px] text-white/40 leading-tight mt-0.5">Admin Panel</p>
           </div>
         </div>

@@ -43,7 +43,7 @@ export default function AuthButtons({
         <>
           {isAdmin && (
             <Link
-              href="/admin"
+              href="/admin/notices"
               onClick={onNavigate}
               className={cn(base, "bg-[#0b1e36] text-white hover:bg-[#0b1e36]/90")}
             >

@@ -14,15 +14,15 @@ const uid = () =>
     : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
 const GREETING =
-  "Hi! I'm the RDC & IIC Assistant. Ask me about research activities, innovation initiatives, incubation support, entrepreneurship, IPR or institutional notices, in English or অসমীয়া.";
+  'Hi, I’m CampusIQ, the bilingual (English and Assamese) notice assistant for Sibsagar University. Ask me anything about university notices, and I’ll help you find the information you need.\n\nনমস্কাৰ, মই CampusIQ—শিৱসাগৰ বিশ্ববিদ্যালয়ৰ ইংৰাজী আৰু অসমীয়া দ্বিভাষিক জাননী সহায়ক। বিশ্ববিদ্যালয়ৰ জাননী সম্পৰ্কে যিকোনো কথা সোধক; প্ৰয়োজনীয় তথ্য বিচাৰি উলিয়াবলৈ মই সহায় কৰিম।';
 
 const SUGGESTIONS = [
-  "What research facilities are available at Sibsagar University?",
-  "How can I participate in IIC innovation activities?",
-  "What incubation support is available for startups?",
-  "How can I apply for research funding?",
-  "বিশ্ববিদ্যালয়ত কি কি উদ্ভাৱনীমূলক কাৰ্যসূচী অনুষ্ঠিত হয়?",
-  "গৱেষণা আৰু উদ্ভাৱনৰ বাবে কি কি সুবিধা উপলব্ধ?",
+  'What are the latest university notices?',
+  'Are there any recent examination notices?',
+  'What is the deadline mentioned in this notice?',
+  'Where can I find notices about admissions?',
+  'বিশ্ববিদ্যালয়ৰ শেহতীয়া জাননীসমূহ কি কি?',
+  'পৰীক্ষাৰ জাননীসমূহ ক’ত বিচাৰি পাম?',
 ];
 
 
@@ -62,11 +62,11 @@ function Dots() {
   );
 }
 
-export default function ChatWidget() {
+export default function ChatWidget({ embedded = false }: { embedded?: boolean }) {
   const pathname = usePathname();
   const { isLoaded, isSignedIn, getToken } = useAuth();
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(embedded);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -185,9 +185,11 @@ const panelSide = isAdmin ? "sm:left-72" : "sm:right-5";
   return (
     <>
       {/* chat panel */}
-      {open && (
+      {(open || embedded) && (
          <div
-      className={`fixed inset-x-3 bottom-24 z-50 flex h-[min(34rem,calc(100dvh-8rem))] flex-col overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-2xl shadow-slate-900/20 sm:inset-x-auto ${panelSide} sm:w-96`}
+      className={embedded
+        ? "relative flex h-full min-h-[34rem] w-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-xl shadow-slate-900/10"
+        : `fixed inset-x-3 bottom-24 z-50 flex h-[min(34rem,calc(100dvh-8rem))] flex-col overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-2xl shadow-slate-900/20 sm:inset-x-auto ${panelSide} sm:w-96`}
     >
           <header className="flex items-center gap-3 bg-linear-to-r from-[#0b1e36] to-[#1d6387] px-4 py-3 text-white">
             <span className="relative grid h-9 w-9 place-items-center rounded-full bg-white/15">
@@ -309,7 +311,7 @@ const panelSide = isAdmin ? "sm:left-72" : "sm:right-5";
       )}
 
       {/* typed greeting bubble */}
-      {!open && hintOn && hint && (
+      {!embedded && !open && hintOn && hint && (
         <button
           onClick={() => { setOpen(true); setHintOn(false); }}
            className={`fixed bottom-24 ${side} z-40 max-w-[16rem] rounded-2xl rounded-br-md border border-primary/10 bg-white px-3.5 py-2.5 text-left text-[13px] text-foreground shadow-xl`}
@@ -320,14 +322,14 @@ const panelSide = isAdmin ? "sm:left-72" : "sm:right-5";
       )}
 
       {/* robot button */}
-      <button
+      {!embedded && <button
         onClick={() => { setOpen((v) => !v); setHintOn(false); }}
         aria-label={open ? "Close assistant" : "Open assistant"}
         className={`fixed bottom-5 ${side} z-50 grid h-14 w-14 place-items-center rounded-full bg-linear-to-br from-[#0b1e36] via-[#0d2b40] to-[#1d6387] text-white shadow-xl shadow-slate-900/30 transition-transform hover:scale-105`}
   >
         {!open && <span className="absolute inset-0 animate-ping rounded-full bg-[#1d6387]/40" />}
         <span className="relative">{open ? <X className="h-6 w-6" /> : <Bot className="h-7 w-7" />}</span>
-      </button>
+      </button>}
     </>
   );
 }
